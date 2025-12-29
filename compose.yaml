@@ -3,10 +3,10 @@ services:
     image: 'postgres:16-alpine'
     container_name: postgres_backend_container_JAVA1
     environment:
-      - 'POSTGRES_DB=JAVA1_database'
-      - 'POSTGRES_USER=orlando'
-      - 'POSTGRES_PASSWORD=admin123'
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
     ports:
-      - '5432:5432'
+      - '${DB_PORT}:5432'
     volumes:
-      - ./database:/var/lib/postgresql/data # Cambio aquí
+      - ./database:/var/lib/postgresql/data

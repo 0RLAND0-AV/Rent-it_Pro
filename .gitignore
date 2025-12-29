@@ -34,3 +34,6 @@ build/
 
 # Docker database data
 /database/
+
+# VARIABLES DE ENTORNO
+.env

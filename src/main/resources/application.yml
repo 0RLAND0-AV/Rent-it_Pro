@@ -1,24 +1,24 @@
 spring:
   application:
-    name: JAVA1
+    name: ${APP_NAME}
 
   datasource:
-    # Localhost porque Docker mapea el puerto 5432 de tu PC al 5432 del contenedor
-    url: jdbc:postgresql://localhost:5432/JAVA1_database
-    username: orlando
-    password: admin123
+    url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      # 'validate' es el estándar profesional: comprueba que las tablas coincidan con el código
       ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
         format_sql: true
 
-  # Configuración para el punto 3.4 de tu lista (Flyway)
   flyway:
     enabled: true
     baseline-on-migrate: true
+
+server:
+  port: ${SERVER_PORT:8080}
